@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>韵达物流跟踪</title>
+  <style>
+    :root {
+      --bg: #f7f7f9;
+      --panel: #ffffff;
+      --ink: #202938;
+      --muted: #697586;
+      --line: #e3e6eb;
+      --brand: #1d4ed8;
+      --ok: #9ac05b;
+      --warn: #d94841;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 1420px;
+      margin: 18px auto 40px;
+      padding: 0 16px;
+    }
+    .search-head {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 20px;
+      border-radius: 8px;
+      display: grid;
+      gap: 16px;
+      box-shadow: 0 2px 14px rgba(16, 24, 40, 0.05);
+    }
+    .head-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo-box {
+      width: 74px;
+      height: 74px;
+      border: 4px solid #ef3e2f;
+      border-radius: 6px;
+      color: #ef3e2f;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .title {
+      font-size: 38px;
+      margin: 0;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+    .head-meta {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #3f4b62;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr 96px;
+      gap: 0;
+      max-width: 760px;
+    }
+    .search-row input {
+      border: 1px solid #cfd7e3;
+      border-right: 0;
+      height: 44px;
+      padding: 0 12px;
+      font-size: 17px;
+      color: #23304a;
+      width: 100%;
+      min-width: 0;
+    }
+    .search-row button {
+      border: 0;
+      height: 44px;
+      color: #fff;
+      background: var(--brand);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .history {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: #394252;
+      font-size: 13px;
+    }
+    .history strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .chip {
+      border: 1px solid #d6dce6;
+      border-radius: 16px;
+      padding: 2px 10px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .status-banner {
+      margin-top: 14px;
+      background: var(--ok);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 4px;
+      text-align: center;
+      padding: 10px;
+    }
+    .table-wrap {
+      margin-top: 16px;
+      background: var(--panel);
+      border: 1px solid #d3d8e0;
+      border-radius: 4px;
+      overflow: hidden;
+      width: 100%;
+    }
+    table {
+      width: 100%;
+      min-width: 1120px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    th {
+      background: #f1f3f6;
+      color: #2d3748;
+      padding: 12px;
+      text-align: left;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    th:first-child {
+      width: 280px;
+    }
+    td {
+      border-top: 1px solid #eceff4;
+      vertical-align: top;
+      padding: 14px 12px;
+      line-height: 1.56;
+      font-size: 19px;
+      color: #263141;
+    }
+    td.time {
+      color: #374151;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .record .stage {
+      color: #d33b32;
+      font-weight: 700;
+    }
+    .record .minor {
+      color: #637086;
+      display: inline-block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .minor {
+      color: #637086;
+      font-size: 13px;
+    }
+    .tip {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px;
+    }
+    #statusBanner {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ad-wrap {
+      margin-top: 18px;
+      background: var(--panel);
+      border: 1px solid #d3d8e0;
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .ad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ad-card {
+      display: block;
+      text-decoration: none;
+      color: #1f2937;
+      border: 1px solid #d9deea;
+      background: linear-gradient(180deg, #f8fbff, #f2f6ff);
+      border-radius: 6px;
+      padding: 12px;
+      min-height: 72px;
+    }
+    .ad-image {
+      width: 100%;
+      height: 84px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      border: 1px solid #dbe2ef;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, #dbeafe, #eff6ff, #dbeafe);
+      background-size: 240% 240%;
+      animation: adFlow 2.8s linear infinite;
+    }
+    .ad-image.delivery {
+      background: linear-gradient(90deg, #e0f2fe, #f0f9ff, #dbeafe);
+      background-size: 240% 240%;
+    }
+    .ad-image.jd {
+      background: linear-gradient(90deg, #fee2e2, #fff1f2, #ffe4e6);
+      background-size: 240% 240%;
+    }
+    .ad-image.taobao {
+      background: linear-gradient(90deg, #ffedd5, #fff7ed, #fed7aa);
+      background-size: 240% 240%;
+    }
+    .ad-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.6), transparent 42%),
+                  radial-gradient(circle at 82% 42%, rgba(255, 255, 255, 0.48), transparent 38%);
+      animation: adGlow 2.2s ease-in-out infinite alternate;
+    }
+    .ad-image span {
+      position: absolute;
+      z-index: 2;
+      left: 10px;
+      bottom: 8px;
+      color: #1e3a8a;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .ad-image i {
+      position: absolute;
+      z-index: 2;
+      top: 10px;
+      left: 10px;
+      font-style: normal;
+      font-size: 22px;
+      animation: adFloat 1.8s ease-in-out infinite;
+    }
+    @keyframes adFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    @keyframes adGlow {
+      0% { opacity: 0.55; }
+      100% { opacity: 1; }
+    }
+    @keyframes adFloat {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+      100% { transform: translateY(0); }
+    }
+    .service-float {
+      position: fixed;
+      right: 18px;
+      bottom: 110px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #2563eb, #1d4ed8);
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.38);
+      z-index: 999;
+      border: 2px solid #dbeafe;
+    }
+    .service-float .icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .service-float .txt {
+      font-size: 12px;
+      line-height: 1;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 960px) {
+      .title { font-size: 30px; }
+      th { font-size: 16px; }
+      td { font-size: 14px; }
+      th:first-child { width: 154px; }
+      .ad-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .search-row { grid-template-columns: 1fr; gap: 8px; }
+      .search-row input { border-right: 1px solid #cfd7e3; }
+      .search-row button { border-radius: 4px; }
+      .ad-grid { grid-template-columns: 1fr; }
+      .service-float {
+        width: 58px;
+        height: 58px;
+        right: 10px;
+        bottom: 84px;
+      }
+      .service-float .icon { font-size: 15px; }
+      .service-float .txt { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="search-head">
+      <div class="head-top">
+        <div class="logo-box">YUNDA<br>EXP</div>
+        <h1 class="title">韵达物流跟踪查询</h1>
+      </div>
+      <div class="head-meta">
+        <span>客服电话 95546</span>
+        <span>官网 https://www.yundaex.com/</span>
+      </div>
+      <div class="search-row">
+        <input id="orderNo" placeholder="请输入韵达运单号，例如 YD20260803001" />
+        <button id="searchBtn">查询</button>
+      </div>
+      <div class="history">
+        <strong>历史:</strong>
+        <div id="sampleOrders"></div>
+      </div>
+      <div id="statusBanner" class="status-banner">请输入韵达运单号进行查询</div>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>处理时间</th>
+            <th>跟踪记录</th>
+          </tr>
+        </thead>
+        <tbody id="traceRows">
+          <tr>
+            <td colspan="2" class="tip">当前暂无查询结果</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ad-wrap">
+      <div class="ad-grid">
+        <a class="ad-card" href="https://www.yundaex.com/" target="_blank" rel="noopener noreferrer" aria-label="韵达官网">
+          <div class="ad-image delivery"><i>📦</i><span>快递寄件</span></div>
+        </a>
+        <a class="ad-card" href="https://www.jd.com/" target="_blank" rel="noopener noreferrer" aria-label="京东官网">
+          <div class="ad-image jd"><i>🛒</i><span>京东商城</span></div>
+        </a>
+        <a class="ad-card" href="https://www.taobao.com/" target="_blank" rel="noopener noreferrer" aria-label="淘宝官网">
+          <div class="ad-image taobao"><i>🎁</i><span>淘宝商城</span></div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <a class="service-float" href="/online-consult" target="_blank" rel="noopener noreferrer" aria-label="在线咨询">
+    <span class="icon">💬</span>
+    <span class="txt">客服</span>
+  </a>
+
+  <script>
+    const base = window.location.origin;
+    const stageLabel = {
+      pickup: "揽件",
+      hub_transfer: "交分拨",
+      linehaul: "干线运输",
+      last_mile: "末端派送",
+      signed: "签收",
+    };
+    const stageStateText = {
+      pickup: "快件揽收中",
+      hub_transfer: "分拨处理中",
+      linehaul: "干线运输中",
+      last_mile: "末端派送中",
+      signed: "成功签收",
+    };
+
+    async function api(path) {
+      const res = await fetch(base + path);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.detail || "请求失败");
+      }
+      return data;
+    }
+
+    function formatTime(raw) {
+      const d = new Date(raw);
+      if (Number.isNaN(d.getTime())) {
+        return raw;
+      }
+      const p = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+
+    function renderRows(detail) {
+      const body = document.getElementById("traceRows");
+      body.innerHTML = "";
+      if (!detail.events || !detail.events.length) {
+        body.innerHTML = '<tr><td colspan="2" class="tip">暂无轨迹记录</td></tr>';
+        return;
+      }
+
+      const rows = [...detail.events].sort((a, b) => new Date(b.event_time) - new Date(a.event_time));
+      rows.forEach((event) => {
+        const tr = document.createElement("tr");
+        const stageName = stageLabel[event.stage] || event.stage;
+        tr.innerHTML = `
+          <td class="time">${formatTime(event.event_time)}</td>
+          <td class="record"><span class="stage">[${stageName}]</span> ${event.note}<br><span class="minor">站点: ${event.location} | 操作人: ${event.operator} | 运单: ${detail.order_no}</span></td>
+        `;
+        body.appendChild(tr);
+      });
+    }
+
+    function renderStatus(detail) {
+      const banner = document.getElementById("statusBanner");
+      const latest = detail.events && detail.events.length ? detail.events[detail.events.length - 1] : null;
+      if (!latest) {
+        banner.textContent = "暂无轨迹信息";
+        return;
+      }
+      const state = stageStateText[latest.stage] || latest.stage;
+      banner.textContent = `${state} (${detail.sender_name} -> ${detail.receiver_name})`;
+    }
+
+    async function queryByOrderNo(orderNo) {
+      const detail = await api(`/orders/by-no/${encodeURIComponent(orderNo)}`);
+      renderStatus(detail);
+      renderRows(detail);
+    }
+
+    async function loadSampleOrderNos() {
+      const panel = document.getElementById("sampleOrders");
+      panel.innerHTML = "";
+      try {
+        const res = await api("/sample-orders");
+        res.order_nos.forEach((orderNo) => {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = orderNo;
+          chip.addEventListener("click", async () => {
+            document.getElementById("orderNo").value = orderNo;
+            await queryByOrderNo(orderNo);
+          });
+          panel.appendChild(chip);
+        });
+      } catch (err) {
+        panel.innerHTML = '<span class="minor">示例运单加载失败</span>';
+      }
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", async () => {
+      const orderNo = document.getElementById("orderNo").value.trim();
+      if (!orderNo) {
+        alert("请先输入运单号");
+        return;
+      }
+      try {
+        await queryByOrderNo(orderNo);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    loadSampleOrderNos();
+  </script>
+</body>
+</html>

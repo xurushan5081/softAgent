@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>在线咨询 - 韵达物流</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --panel: #ffffff;
+      --line: #dbe2ee;
+      --brand: #1d4ed8;
+      --muted: #607089;
+      --ink: #1f2a3c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 36px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #12337d;
+    }
+    .desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f9fbff;
+    }
+    .item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .item a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+    .back {
+      margin-top: 18px;
+      display: inline-block;
+      text-decoration: none;
+      color: #fff;
+      background: var(--brand);
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>在线咨询</h1>
+      <p class="desc">欢迎联系在线客服。你可以选择电话、官网客服或邮件方式提交问题，我们会尽快处理。</p>
+
+      <div class="grid">
+        <div class="item">
+          <strong>客服电话</strong>
+          <div>95546</div>
+        </div>
+        <div class="item">
+          <strong>官网客服入口</strong>
+          <a href="https://www.yundaex.com/" target="_blank" rel="noopener noreferrer">打开官网咨询</a>
+        </div>
+        <div class="item">
+          <strong>客服邮箱</strong>
+          <a href="mailto:service@example.com">service@example.com</a>
+        </div>
+        <div class="item">
+          <strong>咨询建议</strong>
+          <div>请准备运单号、寄件时间和问题描述，便于快速处理。</div>
+        </div>
+      </div>
+
+      <a class="back" href="/prototype">返回物流查询页面</a>
+    </div>
+  </div>
+</body>
+</html>
